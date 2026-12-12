@@ -3,37 +3,53 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ProfFinder // Research Graph</title>
+  <title>Find Your Topic of Interest</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://d3js.org/d3.v7.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet">
   <style>
     body {
       font-family: 'Inter', sans-serif;
-      background-color: #0c0c0e;
-      background-image: radial-gradient(#232329 1px, transparent 1px);
-      background-size: 24px 24px;
+      background-color: #0d0e11;
       overflow: hidden;
     }
     .mono { font-family: 'JetBrains Mono', monospace; }
+    .serif { font-family: 'Playfair Display', Georgia, serif; }
+
+    /* Handmade canvas / paper grain overlay */
+    .paper-grain {
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.06'/%3E%3C/svg%3E");
+    }
   </style>
 </head>
 <body class="text-zinc-200 select-none">
 
+  <!-- Handmade Scientific Painting Canvas -->
+  <canvas id="bg-canvas" class="fixed inset-0 w-screen h-screen pointer-events-none z-0"></canvas>
+
+  <!-- Subtle Paper Grain Texture -->
+  <div class="paper-grain fixed inset-0 w-screen h-screen pointer-events-none z-[1]"></div>
+
   <!-- Top-Left Floating HUD -->
-  <div class="fixed top-5 left-5 z-20 flex flex-col gap-3 w-72">
-    <div class="bg-[#141417]/90 backdrop-blur-md border border-zinc-800 rounded-xl p-4 shadow-2xl">
-      <div class="flex items-center justify-between mb-3">
-        <span class="mono text-sm font-medium tracking-tight text-white">PROFFINDER <span class="text-zinc-500">// v1</span></span>
-        <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+  <div class="fixed top-5 left-5 z-20 flex flex-col gap-3 w-80">
+    <div class="bg-[#141417]/85 backdrop-blur-md border border-zinc-800 rounded-xl p-4 shadow-2xl">
+      <div class="mb-3">
+        <h1 class="serif italic text-xl text-zinc-100 leading-snug">
+          Find Your Topic <span class="text-amber-400">of Interest</span>
+        </h1>
+        <p class="text-[11px] text-zinc-400 mt-0.5">Explore professors, labs & research areas</p>
       </div>
 
       <input
         type="text"
         id="searchInput"
         placeholder="Search prof, topic, institute..."
-        class="w-full bg-[#0c0c0e] border border-zinc-800 rounded-lg px-3 py-2 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-zinc-500 transition"
+        autocomplete="off"
+        class="w-full bg-[#0c0c0e]/90 border border-zinc-800 rounded-lg px-3 py-2 text-xs text-zinc-200 placeholder-zinc-500 focus:outline-none focus:border-amber-400/70 transition"
       />
+
+      <!-- Live Search Results Dropdown -->
+      <div id="searchResults" class="hidden mt-2 max-h-56 overflow-y-auto flex flex-col gap-1 border-t border-zinc-800/80 pt-2"></div>
 
       <!-- Minimal Legend -->
       <div class="flex items-center gap-4 mt-3 pt-3 border-t border-zinc-800/80 text-[11px] text-zinc-400 mono">
@@ -48,7 +64,7 @@
   </div>
 
   <!-- Fullscreen Graph Canvas -->
-  <div id="graph-container" class="w-screen h-screen cursor-grab active:cursor-grabbing"></div>
+  <div id="graph-container" class="relative z-10 w-screen h-screen cursor-grab active:cursor-grabbing"></div>
 
   <!-- Bottom-Left Controls Hint -->
   <div class="fixed bottom-5 left-5 z-20 mono text-[11px] text-zinc-500 bg-[#141417]/80 border border-zinc-800/80 px-3 py-1.5 rounded-lg">
