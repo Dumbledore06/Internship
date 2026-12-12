@@ -1,1 +1,59 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProfFinder — Indian Research Directory</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans">
+
+  <!-- Header -->
+  <header class="border-b border-slate-800 bg-slate-900/60 sticky top-0 backdrop-blur-md z-10">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h1 class="text-2xl font-bold text-indigo-400">ProfFinder</h1>
+        <p class="text-xs text-slate-400">Find research labs & professors across top institutes</p>
+      </div>
+      <a href="#" target="_blank" class="text-sm bg-indigo-600 hover:bg-indigo-500 px-4 py-2 rounded-lg font-medium transition">
+        + Suggest a Prof
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 py-8">
+
+    <!-- Search & Filters -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 mb-8">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search name, topic, PDEs, soft matter..."
+        class="md:col-span-2 bg-slate-900 border border-slate-700 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:border-indigo-500"
+      />
+
+      <select id="workTypeFilter" class="bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-indigo-500">
+        <option value="All">All Work Types</option>
+        <option value="Computational">Computational</option>
+        <option value="Theoretical">Theoretical</option>
+        <option value="Experimental">Experimental</option>
+      </select>
+
+      <button id="savedToggle" class="bg-slate-900 border border-slate-700 hover:border-amber-400 rounded-lg px-3 py-2.5 text-sm font-medium transition">
+        ★ Saved Only (0)
+      </button>
+    </div>
+
+    <!-- Results Count -->
+    <p id="resultCount" class="text-xs text-slate-400 mb-4">Loading professors...</p>
+
+    <!-- Cards Grid -->
+    <div id="profGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
