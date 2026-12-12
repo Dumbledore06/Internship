@@ -1,1 +1,46 @@
-
+[
+  {
+    "id": 1,
+    "name": "Prof. A. Sharma",
+    "institute": "IISER Tirupati",
+    "department": "Physics",
+    "workType": "Computational",
+    "tags": ["Soft Matter", "Active Matter", "Statistical Physics"],
+    "summary": "Studies collective motion in biological and synthetic active matter using numerical simulations.",
+    "email": "asharma@example.edu.in",
+    "website": "https://scholar.google.com"
+  },
+  {
+    "id": 2,
+    "name": "Prof. R. Verma",
+    "institute": "IIT Kanpur",
+    "department": "Mathematics",
+    "workType": "Theoretical",
+    "tags": ["PDEs", "Real Analysis", "Fluid Dynamics"],
+    "summary": "Works on nonlinear partial differential equations and mathematical modeling of fluid flows.",
+    "email": "rverma@example.edu.in",
+    "website": "https://scholar.google.com"
+  },
+  {
+    "id": 3,
+    "name": "Prof. S. Nair",
+    "institute": "IISc Bengaluru",
+    "department": "Chemistry",
+    "workType": "Computational",
+    "tags": ["Molecular Dynamics", "Quantum Chemistry", "Catalysis"],
+    "summary": "Uses atomistic simulations to understand reaction mechanisms and phase transitions.",
+    "email": "snair@example.edu.in",
+    "website": "https://scholar.google.com"
+  },
+  {
+    "id": 4,
+    "name": "Prof. M. Roy",
+    "institute": "IISER Pune",
+    "department": "Biology",
+    "workType": "Experimental",
+    "tags": ["Microbiology", "Evolutionary Dynamics", "Biophysics"],
+    "summary": "Investigates bacterial population dynamics and spatial pattern formation in lab setups.",
+    "email": "mroy@example.edu.in",
+    "website": "https://scholar.google.com"
+  }
+]
